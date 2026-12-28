@@ -1,0 +1,68 @@
+{
+  "total_lines": 14,
+  "benign_events": 6,
+  "total_alerts": 6,
+  "processing_time_ms": 34.114,
+  "alerts": [
+    {
+      "line": 9,
+      "severity": "HIGH",
+      "mitre_id": "T1110.001",
+      "mitre_name": "Brute Force: Password Guessing",
+      "source_ip": "185.220.101.44",
+      "target": "ssh:ubuntu",
+      "evidence": "3 failed SSH logins within 60s",
+      "recommended_action": "Block 185.220.101.44 at firewall (ufw/iptables) and enforce key-only SSH auth."
+    },
+    {
+      "line": 10,
+      "severity": "CRITICAL",
+      "mitre_id": "T1078",
+      "mitre_name": "Valid Accounts (Post-Brute-Force Compromise)",
+      "source_ip": "185.220.101.44",
+      "target": "ssh:ubuntu",
+      "evidence": "Successful login for 'ubuntu' immediately following failed attempts from 185.220.101.44",
+      "recommended_action": "Isolate host immediately, terminate active sessions for 'ubuntu', and rotate credentials."
+    },
+    {
+      "line": 11,
+      "severity": "HIGH",
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application (SQL Injection)",
+      "source_ip": "45.134.26.89",
+      "target": "/products?id=1%20OR%201=1--",
+      "evidence": "SQLi payload signature detected in HTTP request from 45.134.26.89",
+      "recommended_action": "Block 45.134.26.89 on WAF, audit parameterized SQL queries, and inspect DB logs."
+    },
+    {
+      "line": 12,
+      "severity": "HIGH",
+      "mitre_id": "T1190",
+      "mitre_name": "Exploit Public-Facing Application (SQL Injection)",
+      "source_ip": "45.134.26.89",
+      "target": "/search?q=test%27%20UNION%20SELECT%20username,password%20FROM%20users--",
+      "evidence": "SQLi payload signature detected in HTTP request from 45.134.26.89",
+      "recommended_action": "Block 45.134.26.89 on WAF, audit parameterized SQL queries, and inspect DB logs."
+    },
+    {
+      "line": 13,
+      "severity": "MEDIUM",
+      "mitre_id": "T1083",
+      "mitre_name": "File and Directory Discovery (Path Traversal / Recon)",
+      "source_ip": "91.240.118.172",
+      "target": "/static/../../../../etc/passwd",
+      "evidence": "Sensitive file/directory probe detected from 91.240.118.172",
+      "recommended_action": "Rate-limit 91.240.118.172 and verify web-root directory permissions."
+    },
+    {
+      "line": 14,
+      "severity": "MEDIUM",
+      "mitre_id": "T1083",
+      "mitre_name": "File and Directory Discovery (Path Traversal / Recon)",
+      "source_ip": "91.240.118.172",
+      "target": "/.env",
+      "evidence": "Sensitive file/directory probe detected from 91.240.118.172",
+      "recommended_action": "Rate-limit 91.240.118.172 and verify web-root directory permissions."
+    }
+  ]
+}
